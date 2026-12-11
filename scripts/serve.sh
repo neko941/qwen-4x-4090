@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 : "${LLAMA_SERVER_BIN:?Set path to the llama-server binary}"
-: "${QWEN_MODEL:?Set path to IQ3_S shard 1}" 
+: "${QWEN_MODEL:?Set path to IQ3_S shard 1}"
 : "${QWEN_API_KEY_FILE:?Set path to the API-key file}"
 : "${QWEN_MTP_MODEL:?Set path to the Qwen3.8 MTP draft GGUF}"
 test -x "$LLAMA_SERVER_BIN"

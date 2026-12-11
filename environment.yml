@@ -1,4 +1,4 @@
-name: qwen-flash-next-4x-4090
+name: qwen-4x-4090
 channels:
   - conda-forge
 dependencies:

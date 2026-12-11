@@ -38,16 +38,17 @@ def prompt_for(target, seed, key, tokenize_url):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--base-url", default="http://127.0.0.1:11328/v1")
+    p.add_argument("--base-url", default="http://127.0.0.1:11329/v1")
     p.add_argument("--api-key-file", required=True)
-    p.add_argument("--model", default="qwen3.8-flash-next-abliterated-iq3_s")
+    p.add_argument("--model", default="qwen4-35b-a3b")
+    p.add_argument("--context-limit", type=int, default=1048576)
     p.add_argument("--prompt-tokens", nargs="+", type=int, default=[8192, 32768])
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--concurrency", type=int, default=1)
     p.add_argument("--max-tokens", type=int, default=128)
     args = p.parse_args()
-    if args.runs < 1 or args.concurrency not in (1, 2) or args.max_tokens < 1 or any(n < 1 for n in args.prompt_tokens):
-        p.error("runs must be >= 1, concurrency must be 1 or 2, and token counts must be positive")
+    if args.runs < 1 or args.concurrency not in (1, 2) or args.max_tokens < 1 or args.context_limit < 1 or any(n < 1 for n in args.prompt_tokens):
+        p.error("runs, context limit, and token counts must be positive; concurrency must be 1 or 2")
     with open(args.api_key_file, encoding="utf-8") as f:
         key = f.read().strip()
     if not key:
@@ -57,6 +58,7 @@ def main():
     parsed = urllib.parse.urlsplit(base)
     tokenize_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, "/tokenize", "", ""))
     result = {"model": args.model, "runs": args.runs, "concurrency": args.concurrency,
+              "context_limit": args.context_limit,
               "max_tokens": args.max_tokens, "prompt_cache": False, "cases": []}
     for target in args.prompt_tokens:
         batch_rates, samples = [], []
@@ -79,7 +81,7 @@ def main():
                 if not generated:
                     raise RuntimeError(f"API response lacks completion token usage: {data}")
                 prompt_tokens = usage.get("prompt_tokens")
-                if prompt_tokens is None or prompt_tokens + generated > 262144:
+                if prompt_tokens is None or prompt_tokens + generated > args.context_limit:
                     raise RuntimeError(f"request exceeded the per-sequence context limit: {usage}")
                 timings = data.get("timings", {})
                 items.append({"target_content_tokens": prepared[slot][1], "prompt_tokens": prompt_tokens,
