@@ -35,6 +35,8 @@ On four GPUs, a 1K prompt and 1,024-token generation gave these decode medians a
 
 n-max 4 and 5 were also slower in 512-token checks (135.7 and 133.8 decode tok/s). n-max 2 raised decode about 8.5% over n-max 3 in the longer-generation comparison, so the launcher now defaults to 2.
 
+With the final 4,096/1,024 batch settings, a three-run 2,048-token generation retest measured 138.5 tok/s median decode. One response stopped at 1,787 tokens; end-to-end was 134.7 tok/s. Decode varied from 132.0 to 147.7 tok/s across the three samples.
+
 With n-max 2, Q8_0 KV, and batch/ubatch 4,096/1,024, 128-token runs measured:
 
 | MTP | Prompt | Prefill | Decode | End-to-end |
