@@ -6,7 +6,7 @@ Benchmark one model profile at a time, after the server is healthy and competing
 
 Measured configuration and results are recorded in [`qwen4.md`](qwen4.md).
 
-The initial profile uses a 65,536-token server context, one request slot, Q4_K_M weights, Q8_0 K/V cache, and MTP. Compare cold single-request runs at 8K and 32K; then restart with `QWEN_MTP=0` to measure the draft's contribution. Compare all four cards against two cards with `QWEN_CUDA_DEVICES=0,1 QWEN_TENSOR_SPLIT=1,1`.
+The tuned profile uses a 65,536-token server context, one request slot, Q4_K_M weights, Q8_0 K/V cache, batch/ubatch 4,096/1,024, and MTP n-max 2. Compare cold single-request runs at 8K and 32K; then restart with `QWEN_MTP=0` to measure the draft's contribution. Compare all four cards against two cards with `QWEN_CUDA_DEVICES=0,1 QWEN_TENSOR_SPLIT=1,1`.
 
 ```bash
 python3 throughput.py --api-key-file "$QWEN_API_KEY_FILE" --context-limit 65536 --concurrency 1 --max-tokens 128

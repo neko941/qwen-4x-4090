@@ -27,7 +27,7 @@ qwen-4x-4090/
 - Test host: Ubuntu 20.04, 4× RTX 4090 24 GB (SM 89), CUDA toolkit 11.8, 188 GiB system RAM.
 - Basalt is not a candidate runtime on this machine: its upstream requirements specify NVIDIA Blackwell (SM 120/121) and CUDA 13. Use it as a reference for Qwen4 model packaging and serving ideas.
 - Qwen3.8 Flash Next remains on its existing launcher and port 11328, with its model files and records retained.
-- Qwen4 uses a separate launcher on port 11329. The pinned Q4_K_M model and Q4_0 MTP sidecar are running with the CUDA 11.8 llama.cpp build (`2fff9e6`). Benchmarks show 140 tok/s decode with four GPUs and MTP; disabling MTP improves prompt throughput and short-response end-to-end speed. See [`benchmarks/qwen4.md`](benchmarks/qwen4.md).
+- Qwen4 uses a separate launcher on port 11329. The pinned Q4_K_M model and Q4_0 MTP sidecar are running with the CUDA 11.8 llama.cpp build (`2fff9e6`). The tuned four-GPU profile uses MTP n-max 2 and batch/ubatch 4,096/1,024; a 1K prompt with 1,024 generated tokens measured 147 tok/s median decode. Disabling MTP raised 32K prompt processing to 15k tok/s. See [`benchmarks/qwen4.md`](benchmarks/qwen4.md).
 
 ## Qwen3.8 Flash Next
 
